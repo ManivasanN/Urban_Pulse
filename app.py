@@ -429,8 +429,7 @@ if selected_task == "Home Dashboard":
         complaint_df = home_data["complaints"]
         agency_df = home_data["agencies"]
         borough_df = home_data["boroughs"]
-        # daily_df = home_data["daily"]
-        # resolution_df = home_data["resolution"]
+
 
         if not complaint_df.empty:
             top = complaint_df.iloc[0]
@@ -451,19 +450,7 @@ if selected_task == "Home Dashboard":
                 f"({int(top['total_requests']):,} requests)."
             )
 
-        # extra_cols = st.columns(2)
-        # if not daily_df.empty:
-        #     peak = daily_df.loc[daily_df["total_requests"].idxmax()]
-        #     extra_cols[0].info(
-        #         f"**Busiest recorded day:** {peak['request_date']} "
-        #         f"with {int(peak['total_requests']):,} requests."
-        #     )
-        # if not resolution_df.empty:
-        #     median_hours = resolution_df["resolution_hours"].median()
-        #     extra_cols[1].info(
-        #         f"**Median recorded resolution:** {median_hours:.2f} hours "
-        #         "for requests with a valid resolution time."
-        #     )
+       
 
     st.caption(
         "These are descriptive findings from the selected records. They show "
@@ -501,11 +488,7 @@ elif selected_task == tasks[0]:
             title="Total Unique Service Requests"
         )
 
-        # # show_chart(fig)
-        # # show_insight(
-        #     f"The filtered dataset contains {total:,} unique NYC 311 service requests."
-        # )
-
+        
 
 # ==========================================================
 # TASK 2 — COMPLAINT CATEGORIES
@@ -712,10 +695,6 @@ elif selected_task == tasks[5]:
 
     st.header("Demand by Weekday and Hour")
 
-    
-    # 3. WEEKDAY AND HOUR HEATMAP QUERY
-    # ------------------------------------------------------
-
     heatmap_query = filtered_query("""
         SELECT
             created_weekday,
@@ -728,10 +707,6 @@ elif selected_task == tasks[5]:
     """)
 
     heatmap_result = run_sql(heatmap_query, params)
-
-    
-    # 6. WEEKDAY AND HOUR HEATMAP
-    # ------------------------------------------------------
 
     st.subheader("Demand by Weekday and Hour")
 
@@ -1498,5 +1473,4 @@ st.divider()
 
 st.caption(
     "Urban Pulse | NYC 311 Analytics | "
-    "Exploratory analysis based on recorded service requests."
 )
