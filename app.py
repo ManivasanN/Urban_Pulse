@@ -465,30 +465,36 @@ if selected_task == "Home Dashboard":
 
 elif selected_task == tasks[0]:
 
-    st.header("Total distinct request volume")
-    st.caption("Counts unique request identifiers after applying the dashboard filters.")
-
+    st.header("Total Distinct Request Volume")
+    st.caption(
+        "Counts unique request identifiers after applying dashboard filters."
+    )
     query = filtered_query("""
-        SELECT COUNT(DISTINCT unique_key) AS total_requests
+        SELECT
+            COUNT(DISTINCT unique_key) AS total_requests
         FROM public.service_requests
-        WHERE {where};
     """)
-
     result = run_sql(query, params)
 
-    if show_results(result):
-
+    if result is not None and not result.empty:
         total = int(result.iloc[0]["total_requests"])
 
-        fig = px.bar(
-            result,
-            x=["Total Requests"],
-            y="total_requests",
-            text="total_requests",
-            title="Total Unique Service Requests"
+        st.metric(
+            label="Total Unique Service Requests",
+            value=f"{total:,}"
         )
 
-        
+        show_results(result)
+
+        show_insight(
+            f"A total of {total:,} unique service requests were recorded "
+            "under the selected dashboard filters. "
+            "Each unique_key is counted only once, preventing duplicate "
+            "identifiers from inflating the total."
+        )
+
+    else:
+        st.warning("No request data available for the selected filters.")        
 
 # ==========================================================
 # TASK 2 — COMPLAINT CATEGORIES
@@ -1460,17 +1466,5 @@ elif selected_task == tasks[14]:
         )
 
 
-# ==========================================================
-# FOOTER
-# ==========================================================
-
-if pending_result is not None:
-    st.subheader("Data / Results")
-    st.dataframe(pending_result, use_container_width=True, hide_index=True)
-    pending_result = None
-
 st.divider()
 
-st.caption(
-    "Urban Pulse | NYC 311 Analytics | "
-)
